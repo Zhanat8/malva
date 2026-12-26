@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мальва — цветочная мастерская</title>
+<meta name="claude:search" content="Демо промо-сайт цветочной мастерской с 3D-букетами, раскрывающимся пионом и шляпной коробкой. Можно листать, крутить коробку, менять её цвет и заполнить демо-форму. Лендинг цветочного магазина.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="loader" aria-hidden="true"><span class="loader-word">Мальва</span><span class="loader-num">0</span></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#hero">Мальва</a>
+    <nav>
+      <a href="#collection">Букеты</a>
+      <a href="#box">Коробка</a>
+      <a href="#delivery">Доставка</a>
+    </nav>
+    <a class="btn btn-small" href="#order">Заказать</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker">Цветочная мастерская</p>
+      <h1>Цветы,<br>которые<br><em>раскрываются</em></h1>
+      <p class="lead">Собираем букеты в день доставки. Листайте и смотрите, как это происходит.</p>
+      <div class="actions">
+        <a class="btn" href="#collection">Выбрать букет</a>
+        <a class="link" href="#bloom">Как мы собираем</a>
+      </div>
+    </div>
+    <div class="slot" data-slot="hero"></div>
+  </div>
+</section>
+
+<div class="band band-a" aria-hidden="true"><div class="band-track">пионы <i>✿</i> ранункулюсы <i>✿</i> розы <i>✿</i> тюльпаны <i>✿</i> эвкалипт <i>✿</i> </div></div>
+
+<section class="bloom" id="bloom">
+  <div class="sticky">
+    <div class="wrap bloom-grid">
+      <div class="slot" data-slot="bloom"></div>
+      <div class="stages">
+        <article class="stage-txt"><span>Утро</span><h2>Бутон</h2><p>Берём цветы плотными. Дома они раскроются при вас, а не в холодильнике салона.</p></article>
+        <article class="stage-txt"><span>День второй</span><h2>Раскрытие</h2><p>Лепестки расходятся слой за слоем. Подрежьте стебель наискосок и смените воду.</p></article>
+        <article class="stage-txt"><span>Пик</span><h2>Полный цвет</h2><p>Пион в полную силу. Держите подальше от батареи и фруктов, так он простоит дольше.</p></article>
+      </div>
+    </div>
+    <div class="meter wrap"><i></i></div>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="sticky">
+    <div class="wrap build-grid">
+      <div class="build-text">
+        <h2>Букет <em>собирается</em> на ваших глазах</h2>
+        <ol class="steps">
+          <li><b>Главные цветы</b><span>Пионы и розы задают форму.</span></li>
+          <li><b>Воздух и зелень</b><span>Ранункулюсы, ромашки, эвкалипт.</span></li>
+          <li><b>Бумага</b><span>Два слоя с нашим оттиском.</span></li>
+          <li><b>Лента</b><span>Завязываем вручную.</span></li>
+        </ol>
+        <p class="counter"><b id="stemCount">0</b> стеблей в букете</p>
+      </div>
+      <div class="slot" data-slot="build"></div>
+    </div>
+  </div>
+</section>
+
+<section class="collection panel" id="collection">
+  <div class="sticky">
+    <div class="wrap head">
+      <h2>Пять <em>настроений</em></h2>
+      <p>Состав меняется по сезону, настроение остаётся.</p>
+    </div>
+    <div class="wrap rail-wrap"><div class="rail"></div></div>
+  </div>
+</section>
+
+<section class="box panel" id="box">
+  <div class="wrap box-grid">
+    <div class="box-text">
+      <h2>Шляпная <em>коробка</em></h2>
+      <p>Цветы стоят во влажной губке: ваза не нужна. Покрутите коробку и выберите цвет.</p>
+      <div class="swatches" role="group" aria-label="Цвет коробки">
+        <button style="--c:#5a1230" data-c="#5a1230" aria-label="Вишнёвая" aria-pressed="true"></button>
+        <button style="--c:#1f4a3a" data-c="#1f4a3a" aria-label="Хвойная" aria-pressed="false"></button>
+        <button style="--c:#e8b7a8" data-c="#e8b7a8" aria-label="Пудровая" aria-pressed="false"></button>
+        <button style="--c:#191519" data-c="#191519" aria-label="Чёрная" aria-pressed="false"></button>
+      </div>
+      <button class="btn btn-line" id="lidBtn">Закрыть крышку</button>
+      <p class="price">от 4 900 ₽</p>
+    </div>
+    <div class="box-view"><canvas id="boxCanvas" aria-label="3D-модель коробки с цветами"></canvas></div>
+  </div>
+</section>
+
+<section class="season panel">
+  <div class="wrap">
+    <h2>Что сейчас <em>в мастерской</em></h2>
+    <ul class="list"></ul>
+  </div>
+</section>
+
+<div class="band band-b" aria-hidden="true"><div class="band-track">доставка в день заказа <i>✿</i> фото перед отправкой <i>✿</i> открытка от руки <i>✿</i> </div></div>
+
+<section class="delivery panel" id="delivery">
+  <div class="wrap">
+    <h2>От стола флориста <em>до двери</em></h2>
+    <div class="route">
+      <svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path class="route-bg" d="M10 120 C160 0 260 220 420 120 S640 20 760 120 900 200 990 90"/><path class="route-line" d="M10 120 C160 0 260 220 420 120 S640 20 760 120 900 200 990 90"/></svg>
+      <ol>
+        <li><time>10:00</time><b>Заявка</b><p>Уточняем повод, цвета и адрес.</p></li>
+        <li><time>11:00</time><b>Сборка</b><p>Флорист собирает букет из утренней поставки.</p></li>
+        <li><time>12:00</time><b>Фото</b><p>Присылаем снимок. Что-то не так — меняем.</p></li>
+        <li><time>14:00</time><b>Вручение</b><p>Курьер везёт букет стоя, с водой.</p></li>
+      </ol>
+    </div>
+    <p class="note">Время указано для примера.</p>
+  </div>
+</section>
+
+<section class="order panel" id="order">
+  <div class="wrap order-grid">
+    <h2>Кому<br>дарим<br><em>цветы?</em></h2>
+    <form novalidate>
+      <label>Ваше имя<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Букет<select name="bouquet"></select></label>
+      <label>Пожелания<textarea name="note" rows="3"></textarea></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="form-msg" role="status">Демо-сайт: заявка никуда не отправляется.</p>
+    </form>
+  </div>
+  <footer class="wrap">
+    <p class="giant">Мальва</p>
+    <p>Демонстрационный проект. Название, цены и условия вымышлены.</p>
+  </footer>
+</section>
+</main>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/flowers.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
